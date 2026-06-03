@@ -115,14 +115,14 @@
             <div class="nav-list-cont">
                 <ul class="nav-ul">
                     <li><a href="index.html">HOME</a></li>
-                    <li><a href="index.html#SECTION-3">CHAT BOT</a></li>
+                    <li><a href="index.html#section-3">CHAT BOT</a></li>
                     <li><a href="otherHTML/statistics.html">STATISTICS</a></li>
-                    <li><a href="index.html#FOOTER">CONTACT</a></li>
+                    <li><a href="index.html#footer">CONTACT</a></li>
                     <li><a href="login.html" class="active">LOGIN</a></li>
                 </ul>
             </div>
 
-            <div class="hamBurger">
+            <div class="hamburger">
                 <diV class="line line1"></diV>
                 <div class="mid-line-cont">
                     <div class="line mid-line1"></div>
@@ -141,9 +141,9 @@
         <div class="mobile-view-nav-list">
             <ul>
                 <li><a href="index.html" class="mobile-view-list">HOME</a></li>
-                <li><a href="index.html#SECTION-3" class="mobile-view-list">CHAT BOT</a></li>
+                <li><a href="index.html#section-3" class="mobile-view-list">CHAT BOT</a></li>
                 <li><a href="otherHTML/statistics.html" class="mobile-view-list">STATISTICS</a></li>
-                <li><a href="index.html#FOOTER" class="mobile-view-list">CONTACT</a></li>
+                <li><a href="index.html#footer" class="mobile-view-list">CONTACT</a></li>
                 <li><a href="login.html" class="mobile-view-list">LOGIN</a></li>
             </ul>
         </div>
@@ -174,7 +174,14 @@
             <button type="submit" class="login-btn">Log In</button>
             
             <div class="return-home">
-                <a href="index.html">Return to Home</a>
+                <p>
+                    Don't have an account?
+                    <a href="signup.html">Sign Up</a>
+                </p>
+
+                <p style="margin-top:10px;">
+                     <a href="index.html">Return to Home</a>
+                </p>
             </div>
         </form>
     </div>
@@ -186,6 +193,21 @@
         if (urlParams.has('error')) {
             document.getElementById('login-error').style.display = 'block';
         }
+    </script>
+    <script>
+        fetch('csrf.php')
+            .then(response => response.json())
+            .then(data => {
+                const forms = document.querySelectorAll('form');
+                forms.forEach(form => {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'csrf_token';
+                    input.value = data.csrf_token;
+                    form.appendChild(input);
+                });
+            })
+            .catch(error => console.error('Error fetching CSRF token:', error));
     </script>
 </body>
 </html>
